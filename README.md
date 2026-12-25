@@ -1,5 +1,7 @@
 # SEQ00 MCP
 
+[![Listed on Claude Code Marketplace](https://www.claudemarketplace.net/badge/listed.svg)](https://www.claudemarketplace.net/mcp/seq00-mcp)
+
 Remote MCP server for [SEQ00](https://seq00.com) — film and VFX production tracking.
 
 - **Endpoint:** `https://mcp.seq00.com/mcp`
