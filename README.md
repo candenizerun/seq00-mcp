@@ -1,0 +1,55 @@
+# SEQ00 MCP
+
+Remote MCP server for [SEQ00](https://seq00.com) — film and VFX production tracking.
+
+- **Endpoint:** `https://mcp.seq00.com/mcp`
+- **Transport:** Streamable HTTP (stateless)
+- **Auth:** OAuth 2.1 + PKCE (`S256`) with Dynamic Client Registration (public clients, loopback redirects allowed)
+- **Tools:** 66 (projects, shots, versions, notes, comments, approvals, budgets, costs, shoot days, call sheets, leaves, work sessions, todos, custom fields, video QC, sharing links, video upload)
+- **Server version:** 1.6.8
+- **Official MCP Registry:** `com.seq00/seq00`
+
+## Connect
+
+Claude: use the official connector in Claude's directory — <https://claude.ai/directory/connectors/seq00> — or add a custom connector with `https://mcp.seq00.com/mcp`.
+
+Claude Code:
+
+```bash
+claude mcp add --transport http seq00 https://mcp.seq00.com/mcp
+```
+
+Generic `mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "seq00": {
+      "type": "http",
+      "url": "https://mcp.seq00.com/mcp"
+    }
+  }
+}
+```
+
+Setup guide: <https://seq00.com/en/connect-claude> · Support: <https://seq00.com/en/support>
+
+## Security
+
+- Studio, user and role are bound to the OAuth access token; tool parameters cannot select another studio or role.
+- Tool calls are rate-limited and daily volume-capped; read tools are paginated.
+- Access tokens live 1 hour; refresh tokens rotate and expire after 30 days.
+- 2FA-enabled accounts are rejected at the MCP login screen.
+- Studio admins can restrict tools, make the connector read-only, or block roles.
+- Video from URL: public HTTPS only, SSRF-protected, original file not stored; a 720p review proxy and thumbnail are generated.
+- Permanent deletion (`delete_version`) is admin-only; trashing projects/shots is restorable.
+
+## Privacy & terms
+
+- Privacy: <https://seq00.com/kvkk>
+- Terms: <https://seq00.com/kullanim-kosullari>
+- Contact: contact@seq00.com
+
+## License
+
+Proprietary — see [LICENSE](LICENSE). This repository contains the manifest and documentation for the hosted SEQ00 MCP server; the server source code is not public.
