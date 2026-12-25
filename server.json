@@ -3,7 +3,7 @@
   "name": "com.seq00/seq00",
   "title": "SEQ00",
   "description": "Film and VFX production tracking: projects, shots, versions, notes, approvals and shoot days.",
-  "version": "1.6.8",
+  "version": "1.6.9",
   "websiteUrl": "https://seq00.com/en/connect-claude",
   "repository": {
     "url": "https://github.com/candenizerun/seq00-mcp",
